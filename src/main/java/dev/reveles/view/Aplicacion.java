@@ -105,13 +105,14 @@ public class Aplicacion extends Application
             lector.cargar(entrada);
             assert entrada != null;
             entrada.close();
-        } catch (Exception e)
+        }
+        catch (Exception e)
         {
             etiqueta.setText("No se pudo cargar el CSV");
             return;
         }
 
-        for (int i = 0; i < lector.getEncabezados().size(); i++)
+        for (int i = 0; i < lector.getEncabezados().size(); i ++)
         {
             final int indice = i;
             TableColumn<String[], String> columnaNombre = new TableColumn<>(lector.getEncabezados().get(i));
@@ -196,7 +197,7 @@ public class Aplicacion extends Application
     {
         tablaTiempos.getColumns().clear();
         String[] titulos = {"Columna", "Método", "Nanosegundos", "Milisegundos"};
-        for (int i = 0; i < titulos.length; i++)
+        for (int i = 0; i < titulos.length; i ++)
         {
             final int indice = i;
             TableColumn<String[], String> columna = new TableColumn<>(titulos[i]);
